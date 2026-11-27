@@ -1,0 +1,436 @@
+1. Java Core & OOP
+1. OOP là gì?
+
+OOP là lập trình hướng đối tượng, gồm:
+- Encapsulation
+- Inheritance
+- Polymorphism
+- Abstraction
+
+Mục tiêu:
+- Tái sử dụng code
+- Dễ maintain
+- Dễ mở rộng
+2. Encapsulation là gì?
+
+Ẩn dữ liệu bên trong object và chỉ expose thông qua method.
+
+Ví dụ:
+- Private field
+- Public getter/setter
+
+Giúp:
+- Kiểm soát dữ liệu
+- Giảm coupling
+3. Interface vs Abstract class?
+Interface                 Abstract class
+------------------------- --------------------
+Hỗ trợ multiple inheritance Không
+Chỉ define contract       Có thể có state
+Loose coupling            Shared behavior
+4. Composition tốt hơn inheritance khi nào?
+
+Khi muốn:
+ - Giảm coupling
+ - Tránh hierarchy phức tạp
+ - Linh hoạt behavior runtime
+
+"Favor composition over inheritance."
+5. Overloading vs Overriding?
+Overloading               Overriding
+------------------------- --------------------
+Compile time              Runtime
+Cùng method name          Override method cha
+Khác parameter            Cùng signature
+6. final keyword dùng để làm gì?
+ - Final variable → không đổi
+ - Final method → không override
+ - Final class → không inherit
+7. static khởi tạo khi nào?
+
+Khi class được load vào JVM lần đầu bởi ClassLoader.
+8. String immutable để làm gì?
+ - Thread-safe
+ - Security
+ - Caching trong String pool
+ - Hashcode ổn định
+9. == vs equals()
+==                        equals()
+------------------------- --------------------
+Compare reference         Compare value
+Object identity           Logical equality
+10. hashCode và equals liên quan gì?
+
+Nếu equals() = true
+→ hashCode phải giống nhau.
+
+Dùng trong:
+- HashMap
+- HashSet
+2. Collection Framework
+11. ArrayList vs LinkedList?
+ArrayList                 LinkedList
+------------------------- --------------------
+Fast random access        Fast insert/delete
+Dùng array                Dùng doubly linked list
+12. HashMap hoạt động thế nào?
+
+HashMap:
+ - Tính hash
+ - Xác định bucket
+ - Collision:
+   - Linked list
+   - Red-black tree (Java 8+)
+13. Load factor là gì?
+
+Mặc định = 0.75
+
+Khi:
+ - Size > capacity * loadFactor
+ - → Resize.
+14. Collision trong HashMap là gì?
+
+Nhiều key cùng bucket.
+15. Vì sao HashMap không thread-safe?
+
+Do:
+ - Resize concurrent
+ - Race condition
+ - Data inconsistency
+16. ConcurrentHashMap hoạt động thế nào?
+
+Java 8:
+ - CAS
+ - Synchronized bucket-level
+ - Lock striping
+
+Giảm contention hơn Hashtable.
+17. TreeMap hoạt động thế nào?
+
+Dùng Red-Black Tree.
+ - Sorted key
+ - O(log n)
+18. HashSet hoạt động thế nào?
+
+Dùng HashMap internally.
+
+Value là object dummy.
+
+19. fail-fast iterator là gì?
+
+Nếu collection bị modify khi iterate
+→ ConcurrentModificationException.
+20. Comparable vs Comparator?
+Comparable                Comparator
+------------------------- --------------------
+Natural ordering          Custom ordering
+compareTo                 compare
+3. Concurrency
+21. synchronized là gì?
+
+Dùng monitor lock để đảm bảo:
+ - Mutual exclusion
+ - Visibility
+22. volatile là gì?
+
+Đảm bảo visibility giữa các thread.
+
+Không đảm bảo atomicity.
+23. CAS là gì?
+
+Compare-And-Swap:
+ - Lock-free mechanism
+ - Dùng trong AtomicInteger
+24. Deadlock là gì?
+
+2 thread chờ lock của nhau vô hạn.
+25. Race condition là gì?
+
+Nhiều thread update shared resource cùng lúc.
+26. Thread pool là gì?
+
+Tái sử dụng thread để:
+ - Giảm cost tạo thread
+ - Tăng performance
+27. Callable vs Runnable?
+Runnable                  Callable
+------------------------- --------------------
+Không return              Có return
+Không throw checked exception Có
+28. Future dùng để làm gì?
+
+Lấy kết quả async task.
+29. CompletableFuture khác gì Future?
+ - Chaining
+ - Async pipeline
+ - Non-blocking
+30. AtomicInteger dùng để làm gì?
+
+Update atomic không cần synchronized.
+4. JVM & Memory
+31. JVM gồm gì?
+ - ClassLoader
+ - Runtime memory
+ - Execution engine
+ - GC
+32. Stack vs Heap?
+Stack                     Heap
+------------------------- --------------------
+Local variable            Object
+Thread riêng              Shared
+33. Memory leak trong Java là gì?
+
+Object không còn dùng nhưng vẫn được reference.
+34. GC là gì?
+
+Garbage Collector tự động reclaim memory.
+35. Minor GC vs Major GC?
+Minor                     Major
+------------------------- --------------------
+Young Gen                 Old Gen
+Nhanh                     Chậm
+36. OutOfMemoryError nguyên nhân?
+ - Memory leak
+ - Load lớn
+ - Cache không release
+37. ClassLoader là gì?
+
+Load class vào JVM runtime.
+38. JIT compiler là gì?
+
+Compile bytecode → machine code runtime.
+39. Why Java platform independent?
+
+Compile thành bytecode chạy trên JVM.
+40. Strong reference vs Weak reference?
+
+Weak reference có thể bị GC reclaim.
+5. Spring Framework
+  41. IOC là gì?
+
+  Inversion of Control:
+  Spring quản lý object lifecycle.
+  42. Dependency Injection là gì?
+
+  Inject dependency thay vì tự tạo object.
+  43. Bean lifecycle?
+  - Instantiate
+  - Dependency inject
+  - Init
+  - Destroy
+  44. Bean scope gồm gì?
+  - Singleton
+  - Prototype
+  - Request
+  - Session
+  45. singleton bean có thread-safe không?
+
+  Không mặc định.
+
+  Phải tự xử lý shared state.
+
+  46. Spring Boot là gì?
+
+  Framework giúp:
+  - Auto configuration
+  - Embedded server
+  - Rapid development
+  47. Spring Boot auto configuration hoạt động sao?
+
+  Dựa vào:
+  - Classpath
+  - Conditional annotation
+  48. DispatcherServlet là gì?
+
+  Front controller của Spring MVC.
+  49. Filter vs Interceptor?
+  Filter                    Interceptor
+  ------------------------- --------------------
+  Servlet level             Spring level
+  Trước dispatcher         Trước controller
+  50. AOP là gì?
+
+    Aspect-Oriented Programming:
+    tách cross-cutting concerns:
+    - Logging
+    - Transaction
+    - Security
+6. Spring Security
+  51. Authentication vs Authorization?
+  Authentication            Authorization
+  ------------------------- --------------------
+  Xác thực                  Phân quyền
+  52. JWT là gì?
+
+  JSON Web Token:
+  stateless authentication token.
+  53. JWT gồm gì?
+  - Header
+  - Payload
+  - Signature
+  54. Vì sao JWT stateless?
+
+  Server không cần lưu session.
+  55. JWT logout xử lý sao?
+  - Blacklist token
+  - Short expiration
+  - Refresh token
+  56. CSRF là gì?
+
+  Tấn công giả request từ user hợp lệ.
+  57. CORS là gì?
+
+  Cross-Origin Resource Sharing.
+
+  Kiểm soát request khác domain.
+  58. BCrypt dùng để làm gì?
+
+  Hash password an toàn.
+  59. OAuth2 là gì?
+
+  Authorization framework.
+  60. Spring Security filter chain là gì?
+
+  Chuỗi filter xử lý security request.
+7. JPA & Hibernate
+  61. ORM là gì?
+
+  Mapping object ↔ database table.
+  62. Hibernate vs JPA?
+  Hibernate                 JPA
+  ------------------------- --------------------
+  Implementation            Specification
+  63. Persistence Context là gì?
+
+  Cache level 1 quản lý entity.
+  64. Dirty checking là gì?
+
+  Hibernate tự detect entity changed.
+  65. flush() dùng để làm gì?
+
+  Sync SQL xuống DB.
+  66. detach entity là gì?
+
+  Entity không còn được manage.
+  67. N+1 query problem là gì?
+
+  1 query cha + N query con.
+  68. fetch join dùng để làm gì?
+
+  Load association trong 1 query.
+  69. LAZY vs EAGER?
+  LAZY                      EAGER
+  ------------------------- --------------------
+  Load khi cần              Load ngay
+  70. cascade dùng để làm gì?
+
+  Propagate operation giữa entities.
+8. Transaction
+  71. ACID là gì?
+  - Atomicity
+  - Consistency
+  - Isolation
+  - Durability
+  72. @Transactional hoạt động thế nào?
+
+  Spring dùng proxy + AOP.
+  73. Propagation là gì?
+
+  Cách transaction lồng nhau hoạt động.
+  74. REQUIRES_NEW là gì?
+
+  Tạo transaction mới độc lập.
+  75. Isolation level là gì?
+
+  Kiểm soát concurrent transaction.
+  76. Dirty read là gì?
+
+  Đọc uncommitted data.
+  77. Phantom read là gì?
+
+  Query cùng condition nhưng số row thay đổi.
+  78. optimistic locking là gì?
+
+  Dùng version check.
+  79. pessimistic locking là gì?
+
+  Lock row DB trực tiếp.
+  80. SELECT FOR UPDATE dùng để làm gì?
+
+  Lock row để transaction khác không update được.
+9. Database & SQL
+  81. Index là gì?
+
+  Data structure giúp query nhanh hơn.
+  82. Composite index hoạt động sao?
+
+  Dựa trên leftmost prefix.
+  83. Clustered vs Non-clustered index?
+  Clustered                 Non-clustered
+  ------------------------- --------------------
+  Data sorted theo index    Riêng biệt
+  84. INNER JOIN vs LEFT JOIN?
+  INNER                     LEFT
+  ------------------------- --------------------
+  Matching only             Giữ toàn bộ left
+  85. WHERE vs HAVING?
+  WHERE                     HAVING
+  ------------------------- --------------------
+  Trước GROUP BY            Sau GROUP BY
+  86. normalization là gì?
+
+  Giảm redundancy dữ liệu.
+  87. Denormalization dùng khi nào?
+
+  Optimize read performance.
+  88. Vì sao query chậm?
+  - Missing index
+  - Full scan
+  - Bad join
+  - Large dataset
+  89. Explain plan dùng để làm gì?
+
+  Phân tích execution plan query.
+  90. Connection pool là gì?
+
+Pool reusable DB connection.
+10. Microservice & System Design
+  91. Microservice là gì?
+
+  System gồm nhiều service độc lập.
+  92. Ưu điểm microservice?
+  - Scalable
+  - Deploy độc lập
+  - Dễ maintain
+  93. Nhược điểm microservice?
+  - Distributed complexity
+  - Monitoring khó
+  - Transaction khó
+  94. API Gateway là gì?
+
+  Entry point cho client.
+  95. Service Discovery là gì?
+
+  Tìm service dynamic runtime.
+  96. Saga pattern là gì?
+
+  Quản lý distributed transaction bằng compensation.
+  97. Eventual consistency là gì?
+
+  Dữ liệu đồng bộ sau một khoảng thời gian.
+  98. Idempotency là gì?
+
+  Request gọi nhiều lần vẫn cùng kết quả.
+  99. Redis dùng để làm gì?
+  - Cache
+  - Distributed lock
+  - Session
+  - Rate limiting
+  100. CI/CD là gì?
+
+  Tự động:
+  - Build
+  - Test
+  - Deploy
+
+  Giúp release nhanh và ổn định.
